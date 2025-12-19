@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heads or Tails Guessing Game</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        #result { margin-top: 20px; font-weight: bold; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Number Guessing Game (0-9)</h1>
+    <p>Enter your guess (0-9):</p>
+    <input type="number" id="userGuess" min="0" max="9" value="0">
+    <button onclick="makeGuess()">Guess</button>
+    <div id="result"></div>
+
+    <script>
+        function makeGuess() {
+            const userGuess = parseInt(document.getElementById('userGuess').value);
+
+            if (isNaN(userGuess) || userGuess < 0 || userGuess > 9) {
+                document.getElementById('result').innerText = "Please enter a valid number between 0 and 9.";
+                return;
+            }
+
+            const randomNumber = Math.floor(Math.random() * 10); // Generates a random number from 0 to 9
+
+            let message = `You guessed: ${userGuess}. The random number was: ${randomNumber}. `;
+
+            if (userGuess === randomNumber) {
+                message += "Congratulations! You won!";
+            } else {
+                message += "Sorry, you lost.";
+            }
+
+            document.getElementById('result').innerText = message;
+        }
+    </script>
+</body>
+</html>
